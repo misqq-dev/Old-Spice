@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Old Spice — коллекция ароматов</title>
+<link rel="stylesheet" href="style.css">
+<body><div id="intro" aria-hidden="true" onclick="this.remove()">
+<svg viewBox="0 0 710 240" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<g transform="skewX(-12) translate(47 0)">
+<path d="M107 70C45 10 -18 193 67 179C136 167 163 5 74 54C34 76 108 185 157 115"/>
+<path d="M125 153Q201 8 164 49C136 81 96 234 178 145"/>
+<path d="M218 120C196 79 148 175 183 176Q211 173 248 46Q191 223 253 153"/>
+<path d="M392 80C444 -6 252 62 341 110C461 172 254 208 291 149Q302 134 332 147"/>
+<path d="M400 116L379 220Q416 65 444 124C456 150 413 193 399 166Q427 185 472 121"/>
+<path d="M475 114Q438 221 508 130M485 87l2 -5"/>
+<path d="M548 124C556 71 473 154 514 174Q540 184 565 134"/>
+<path d="M560 151C619 138 603 89 578 117C536 168 586 204 644 133"/>
+<path d="M134 207Q383 169 626 201" stroke-width="4"/>
+</g></svg>
+<span>Пропустить →</span></div><div class="hero" id="top"><header><div class="logo">Old Spice</div><div class="links"><a href="history.html">История</a><a href="#collection">Ароматы</a><a href="https://misqq-dev.github.io/Portfolio/">Портфолио ↗</a></div></header>
+<main>
+<section aria-live="polite"><small>Твёрдый дезодорант &nbsp; / &nbsp; 50 мл</small>
+<h1 id="title"></h1><p id="description"></p>
+<button class="cta" onclick="details.showModal()">Об аромате &nbsp; ＋</button></section>
+<figure><canvas width="1000" height="1100" tabindex="0" aria-label="Трёхмерная модель дезодоранта. Для вращения используйте стрелки влево и вправо."></canvas><span class="hint">↔ &nbsp; Потяните, чтобы вращать</span></figure>
+</main>
+<footer><small id="count"></small><nav><button>Wolfthorn</button><button>Bearglove</button><button>Captain</button></nav><div class="controls"><button aria-label="Предыдущий аромат" onclick="selectItem(index+2)">←</button><button aria-label="Следующий аромат" onclick="selectItem(index+1)">→</button></div></footer>
+</div>
+<article id="story">
+<div class="split"><div><small>01 / О бренде</small><h2>Что общего у волка и парусника?</h2></div>
+<div><p>На полке с десятками похожих упаковок Old Spice легко узнать по красному корпусу и белой надписи. Присмотрись к этикетке. У Wolfthorn на ней волк, у Bearglove — медведь, а у Captain — парусник.</p>
+<p>У бренда есть гели для душа, спреи и твёрдые дезодоранты. Для этой коллекции мы выбрали стики. Их удобно сравнивать бок о бок. Форма остаётся знакомой, а рисунок даёт первую подсказку о том, какой аромат внутри.</p><a href="history.html">Откуда взялся парусник? Читать историю →</a></div></div>
+</article>
+<article id="collection"><small>02 / Коллекция</small><h2>Какой аромат тебе ближе?</h2>
+<div class="cards"></div>
+</article>
+<article class="split"><div><small>03 / Вопросы</small><h2>Перед выбором</h2></div>
+<div>
+<details open><summary>С какого стика начать?</summary><p>Если любишь сладкие ароматы, начни с Wolfthorn. Хочется больше кислинки? Попробуй Bearglove. Если фруктовые запахи быстро надоедают, присмотрись к Captain.</p></details>
+<details><summary>Как сравнить ароматы в магазине?</summary><p>Если есть тестеры, попробуй два аромата по очереди на отдельных бумажных полосках. Подпиши их и вернись к ним через несколько минут. Обрати внимание, какой запах хочется почувствовать ещё раз.</p></details>
+<details><summary>Как сочетать с парфюмом?</summary><p>Вспомни, какие ноты тебе нравятся в любимом парфюме. К древесным композициям можно подобрать Captain, а к цитрусовым — Wolfthorn. Если оба запаха яркие, сначала оцени их вместе на бумаге.</p></details>
+</div></article>
+<div class="end"><a href="https://misqq-dev.github.io/Portfolio/">← Все проекты</a><span>Учебный концепт · Иллюстрации и описания авторские</span><a href="#top">Наверх ↑</a></div>
+<dialog id="details"><button onclick="details.close()" aria-label="Закрыть">×</button><h2 id="nameField"></h2><p id="notes"></p></dialog>
+<script src="app.js"></script>
+</body></html>
+
+
+
+
+
