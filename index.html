@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Old Spice — коллекция ароматов</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=360">
 <body><div id="intro" aria-hidden="true" onclick="this.remove()">
 <svg viewBox="0 0 710 240" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <g transform="skewX(-12) translate(47 0)">
@@ -22,7 +22,7 @@
 <section aria-live="polite"><small>Твёрдый дезодорант &nbsp; / &nbsp; 85 г</small>
 <h1 id="title"></h1><p id="description"></p>
 <button class="cta" onclick="details.showModal()">Об аромате &nbsp; ＋</button></section>
-<figure><img id="photo" tabindex="0" draggable="false" src="wolfthorn.jpg" alt="Old Spice Wolfthorn"><span class="hint">↔ &nbsp; Листайте ароматы</span></figure>
+<figure><canvas id="photo" width="500" height="1000" tabindex="0"></canvas><span class="hint">↔ &nbsp; Потяните, чтобы вращать</span></figure>
 </main>
 <footer><small id="count"></small><nav><button>Wolfthorn</button><button>Bearglove</button><button>Captain</button></nav><div class="controls"><button aria-label="Предыдущий аромат" onclick="selectItem(index+2)">←</button><button aria-label="Следующий аромат" onclick="selectItem(index+1)">→</button></div></footer>
 </div>
@@ -42,5 +42,5 @@
 </div></article>
 <div class="end"><a href="https://misqq-dev.github.io/Portfolio/">← Все проекты</a><span>Учебный концепт · Изображения упаковок © Old Spice</span><a href="#top">Наверх ↑</a></div>
 <dialog id="details"><button onclick="details.close()" aria-label="Закрыть">×</button><h2 id="nameField"></h2><p id="notes"></p><a id="source" target="_blank" rel="noopener">На сайте Old Spice ↗</a></dialog>
-<script src="app.js"></script>
+<script src="app.js?v=360"></script>
 </body></html>
