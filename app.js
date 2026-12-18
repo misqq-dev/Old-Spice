@@ -15,7 +15,9 @@ function selectItem(n){
  nameField.textContent=buttons[index].textContent
  count.textContent='0'+(index+1)+' / 03'
  buttons.forEach((el,i)=>el.classList.toggle('active',index===i))
- reset()
+ original.src=nameField.textContent.toLowerCase()+'.jpg'
+ original.alt='Old Spice '+nameField.textContent
+ if(!photo.hidden) reset()
  photo.setAttribute('aria-label','Old Spice '+nameField.textContent+'. Для вращения используйте стрелки, для сброса Home.')
  document.querySelector('#source').href=sources[index]
 }
@@ -64,6 +66,20 @@ function makeStick(i,map){
  }
  return group
 }
+const original=document.querySelector('#original'), flat=document.querySelector('#flat'), volume=document.querySelector('#volume')
+let reset=()=>{},stopSpin=()=>{}
+function mode(use3D){
+ use3D=use3D&&!volume.disabled
+ original.hidden=use3D
+ photo.hidden=!use3D
+ document.querySelector('.hint').hidden=!use3D
+ flat.setAttribute('aria-pressed',String(!use3D))
+ volume.setAttribute('aria-pressed',String(use3D))
+ if(use3D)reset();else stopSpin()
+}
+flat.onclick=()=>mode(false)
+volume.onclick=()=>mode(true)
+try{
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(30,1,.1,80)
 const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true})
 scene.add(new THREE.HemisphereLight(0xfffafa,0xffe2dd,1.65))
@@ -97,7 +113,8 @@ function paint(el,i,yaw,pitch){
 let yaw=0,pitch=0,frame
 function show(){paint(photo,index,yaw,pitch)}
 function refresh(){previews.forEach((el,i)=>paint(el,i,-.32,.14));show()}
-function reset(){
+stopSpin=()=>cancelAnimationFrame(frame)
+reset=function(){
  cancelAnimationFrame(frame)
  yaw=-.38;pitch=.14;show()
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -128,13 +145,13 @@ photo.onkeydown=e=>{
  pitch+=.2*((e.key==='ArrowDown')-(e.key==='ArrowUp'));show()
 }
 window.addEventListener('resize',refresh)
+ }catch(error){volume.disabled=true;volume.title='Для 3D нужен WebGL';console.warn(error)}
 selectItem(0)
 products.forEach((product,i)=>{
  const card=document.createElement('section')
  const name=buttons[i].textContent
- card.innerHTML='<a href="#top"><canvas width="500" height="1000" aria-label="Old Spice '+name+'"></canvas></a><h3>'+name+'</h3><p>'+product[4]+'</p><a href="#top">Рассмотреть в 3D ↗</a>'
- previews.push(card.querySelector('canvas'))
- card.querySelectorAll('a').forEach(a=>a.onclick=()=>selectItem(i))
+ card.innerHTML='<a class="shot" href="#top"><img class="pack" src="'+name.toLowerCase()+'.jpg" alt="Old Spice '+name+'"></a><h3>'+name+'</h3><p>'+product[4]+'</p><a href="#top">Рассмотреть в 3D ↗</a>'
+ if(volume.disabled)card.lastElementChild.textContent='Рассмотреть фото ↗'
+ card.querySelectorAll('a').forEach(a=>a.onclick=()=>{selectItem(i);mode(!a.classList.contains("shot"))})
  document.querySelector('.cards').append(card)
 })
-refresh()
